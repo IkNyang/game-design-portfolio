@@ -231,9 +231,6 @@ const portfolioCards = [
   ['idle','IdleMagician','개인 제작 / 방치형 RPG','images-10-1.png','자동 전투로 얻는 재화를 능력치와 스킬 성장에 쓰는 방치형 RPG입니다.','성장과 전투 규칙, Figma UI, 데이터 설계',[
     ['능력치별 강화 규칙','능력치마다 초기값, 증가량과 상한을 정의하고 강화 횟수를 독립적으로 관리했습니다. 공격력과 공격속도는 각각의 계산식으로 전투에 연결했습니다.','images-11-1.png'],
     ['스킬 성장과 리소스 연결','같은 스킬 ID를 참조하는 별도 테이블로 성장 수치와 리소스를 관리하도록 구성했습니다.','images-13-1.png']]],
-  ['jewel','JewelGarden','개인 제작 / 매치3 퍼즐','images-16-1.png','제한된 이동 횟수 안에서 보석을 모으고 상자를 제거하는 매치3 퍼즐입니다.','보드 규칙, 특수 블록 및 레벨 검증 설계',[
-    ['특수 블록 생성과 조합','로켓, 폭탄, 컬러 보석의 생성 조건과 효과를 구분하고, 매치가 겹칠 때의 우선순위와 블록 간 조합 결과를 정의했습니다.','images-18-1.png'],
-    ['레벨 생성과 난도 검증','후보 보드를 만든 뒤 정적 검사와 모의 플레이 평가를 거치도록 설계했습니다. 승리율과 신규 시드 평가는 검증 방법으로 제안했습니다.','images-19-1.png']]],
   ['animyth','Animyth','5인 팀 / PvE 오토배틀러','images-26-1.png','동물 기물을 구매하고 배치해 시너지를 구성하는 PvE 오토배틀러입니다.','전투와 콘텐츠 기획, 밸런스 및 UI 설계',[
     ['전투 중 구매와 배치를 돕는 UI','상점과 시너지, 레벨 및 체력을 한 화면에 배치하고, 시너지 활성화 조건과 단계를 확인하도록 구성했습니다.','images-28-1.png'],
     ['전투와 상점 데이터','기물의 비용, 시너지, 기본 능력치와 적 능력치, 레벨별 상점 등장 확률을 테이블로 정리했습니다.','images-animyth-unit-stats.png']],['데이터 엑셀 보기','https://drive.google.com/file/d/1367eyuHs9aFshwV2400f9IHmdMVZnrhC/view']]
@@ -258,7 +255,7 @@ for (const [id,title,type,image,summary,role,decisions,extra] of portfolioCards)
       </div>
     </article>`);
 }
-for (const project of [...projects, {"id":"dnf-recovery","title":"던전앤파이터 클래식","intent":["던전마다 제한적으로 쓸 수 있는 보급 회복제를 지급해 첫 도전에서 다시 싸울 여지를 마련하고, 반복 도전에서는 개인 물약을 아끼거나 스킬 사용에 집중할 수 있도록 제안했습니다."],"panels":[{"title":"던전의 HP와 MP 관리","images":["dnf-recovery-3.png"],"text":["방을 이동해도 남은 HP와 MP가 유지되므로, 피격 위험과 스킬 사용량이 다음 전투에 영향을 줍니다."]},{"title":"전장 보급 회복제 사용 규칙","images":["dnf-recovery-7.png"],"text":["HP와 MP를 각각 최대치의 35%만큼 회복하고 재사용 대기는 30초로 설정했습니다. 던전에서 나가면 남은 수량은 사라집니다."]},{"title":"지급 수량과 대상","images":["dnf-recovery-8.png"],"text":["던전 레벨과 난이도에 따라 1~5개를 지급하고, 입장 시 캐릭터 레벨을 기준으로 지급 여부를 판정하는 규칙을 제안했습니다."]},{"title":"밸런스 검증 계획","images":["dnf-recovery-10.png"],"text":["첫 도전과 반복 도전을 구분해 사망과 포기, 개인 물약 소모, 기존 회복 수단 이용률을 비교하고 지급량을 조정하는 방법을 제안했습니다."]}],"docs":[{"title":"회복 아이템 개선 제안","path":"pdf-dnf-recovery.pdf"}]}]) {
+for (const project of [...projects.filter(project => project.id !== 'jewel'), {"id":"dnf-recovery","title":"던전앤파이터 클래식","intent":["던전마다 제한적으로 쓸 수 있는 보급 회복제를 지급해 첫 도전에서 다시 싸울 여지를 마련하고, 반복 도전에서는 개인 물약을 아끼거나 스킬 사용에 집중할 수 있도록 제안했습니다."],"panels":[{"title":"던전의 HP와 MP 관리","images":["dnf-recovery-3.png"],"text":["방을 이동해도 남은 HP와 MP가 유지되므로, 피격 위험과 스킬 사용량이 다음 전투에 영향을 줍니다."]},{"title":"전장 보급 회복제 사용 규칙","images":["dnf-recovery-7.png"],"text":["HP와 MP를 각각 최대치의 35%만큼 회복하고 재사용 대기는 30초로 설정했습니다. 던전에서 나가면 남은 수량은 사라집니다."]},{"title":"지급 수량과 대상","images":["dnf-recovery-8.png"],"text":["던전 레벨과 난이도에 따라 1~5개를 지급하고, 입장 시 캐릭터 레벨을 기준으로 지급 여부를 판정하는 규칙을 제안했습니다."]},{"title":"밸런스 검증 계획","images":["dnf-recovery-10.png"],"text":["첫 도전과 반복 도전을 구분해 사망과 포기, 개인 물약 소모, 기존 회복 수단 이용률을 비교하고 지급량을 조정하는 방법을 제안했습니다."]}],"docs":[{"title":"회복 아이템 개선 제안","path":"pdf-dnf-recovery.pdf"}]}]) {
   const article = document.getElementById(project.id);
   const material = article.querySelector('.project-material');
   const intent = element('details', 'intent');
